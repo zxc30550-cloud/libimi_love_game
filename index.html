@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8dce9">
+  <title>Наша маленькая вселенная ❤️</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root{--pink:#f5a9c8;--pink2:#ffe5ef;--rose:#c85e8b;--ink:#54364c;--cream:#fff9fc;--lav:#eee4fa}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 5%,#fff 0,#fff0f6 36%,#f7eafa 100%);color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+    button{font:inherit;cursor:pointer;border:0}
+    .app{max-width:560px;margin:0 auto;padding:18px 16px 36px}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    .brand{font-weight:800;letter-spacing:.2px}
+    .counter{font-size:13px;background:#fff9;padding:8px 12px;border-radius:20px}
+    .progress{height:7px;background:#ffffffb8;border-radius:20px;overflow:hidden;margin-bottom:18px}
+    .bar{height:100%;width:0;background:linear-gradient(90deg,#f3a2c2,#c58ce8);border-radius:20px;transition:width .35s}
+    .screen{display:none;animation:appear .35s ease}
+    .screen.active{display:block}
+    @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .hero{border-radius:28px;padding:26px 20px;text-align:center;background:linear-gradient(145deg,#f9c9dc,#ead8fa);box-shadow:0 12px 35px #bd7b9b26;position:relative;overflow:hidden}
+    .hero:before,.hero:after{content:"✦";position:absolute;color:#fff9;font-size:34px}.hero:before{top:12px;left:18px}.hero:after{right:22px;bottom:15px}
+    .moon{font-size:48px;display:block;margin:4px 0 12px}
+    h1{font-size:clamp(28px,8vw,40px);line-height:1.05;margin:6px 0 10px;color:#75435f}
+    h2{font-size:25px;margin:10px 0;color:#75435f}
+    p{line-height:1.55}
+    .muted{color:#8e6d83;font-size:14px}
+    .card{background:#ffffffc9;border:1px solid #fff;border-radius:24px;padding:20px;margin:16px 0;box-shadow:0 8px 25px #9d63821a}
+    .pill{display:inline-block;background:#fff8;border-radius:99px;padding:7px 12px;font-size:12px;margin:3px}
+    .btn{width:100%;padding:15px 18px;border-radius:18px;background:linear-gradient(100deg,#e98fb5,#c78fda);color:white;font-weight:800;box-shadow:0 7px 16px #cf8aac45;margin-top:12px}
+    .btn.secondary{background:#fff;color:#9b6383;border:1px solid #f1c8da;box-shadow:none}
+    .choices{display:grid;gap:10px;margin-top:14px}
+    .choice{padding:14px 15px;text-align:left;background:#fff;border:1.5px solid #f3d4e2;border-radius:16px;color:var(--ink)}
+    .choice:active{transform:scale(.99)}
+    .choice.selected{border-color:#d47da5;background:#fff0f6}
+    .feedback{min-height:24px;font-weight:700;color:#a34d78;margin-top:10px}
+    .heartrow{font-size:22px;letter-spacing:5px;margin:8px 0}
+    .dino-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+    .dino{background:#fff;border:1px solid #f3d4e2;border-radius:18px;padding:16px 5px;font-size:34px}
+    .dino small{display:block;font-size:11px;color:#8e6d83;margin-top:5px}
+    .letter{white-space:pre-line;background:#fff;padding:22px;border-radius:22px;line-height:1.7;border:1px solid #f3d4e2}
+    .tiny{font-size:12px;color:#9a7a8e;text-align:center;margin-top:18px}
+    .stars{font-size:20px;color:#fff;letter-spacing:8px}
+    @media(min-width:520px){.app{padding-top:28px}}
+  </style>
+</head>
+<body>
+<main class="app">
+  <div class="top"><div class="brand">♡ маленькая вселенная</div><div class="counter" id="counter">0 / 7 сердечек</div></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+
+  <section class="screen active" id="s0">
+    <div class="hero">
+      <span class="moon">🌙💗</span>
+      <div class="stars">✦　✧　✦</div>
+      <h1>Наша маленькая<br>вселенная</h1>
+      <p>Для моей зайки Кати</p>
+      <span class="pill">маленькое приключение только для тебя</span>
+    </div>
+    <div class="card">
+      <p>Привет, зайка! Я приготовил для тебя кое-что особенное. Это история о двух людях, которые однажды встретились в игре, снова нашли друг друга и теперь мечтают об одном большом будущем.</p>
+      <p class="muted">Пройди несколько маленьких испытаний и собери сердечки. В конце тебя будет ждать кое-что от меня. ❤️</p>
+      <button class="btn" onclick="go(1)">Начать приключение ✨</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s1">
+    <div class="card">
+      <span class="pill">Уровень 1 · Начало</span>
+      <h2>С чего всё началось?</h2>
+      <p>У каждой красивой истории есть своё неожиданное начало. Где впервые пересеклись наши пути?</p>
+      <div class="choices">
+        <button class="choice" onclick="answer(this,1,true,'Именно там! Кто бы мог подумать, что обычная игра станет началом нашей истории. ❤️')">🎮 В Roblox</button>
+        <button class="choice" onclick="answer(this,1,false,'Не совсем, зайка. Вспомни нашу самую первую встречу!')">📚 В школе</button>
+        <button class="choice" onclick="answer(this,1,false,'Попробуй ещё раз, моя хорошая 💗')">☕ В кафе</button>
+      </div>
+      <div class="feedback" id="f1"></div>
+      <button class="btn" id="n1" style="display:none" onclick="go(2)">Дальше →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s2">
+    <div class="card">
+      <span class="pill">Уровень 2 · Снова вместе</span>
+      <h2>Иногда истории делают паузу…</h2>
+      <p>После знакомства вы на какое-то время перестали общаться. Но ваша история на этом не закончилась.</p>
+      <p><b>Что случилось потом?</b></p>
+      <div class="choices">
+        <button class="choice" onclick="answer(this,2,false,'Но ведь мы всё-таки снова нашли друг друга!')">История осталась в прошлом</button>
+        <button class="choice" onclick="answer(this,2,true,'Да! И это одна из самых важных частей нашей истории. 💞')">Мы снова начали общаться</button>
+        <button class="choice" onclick="answer(this,2,false,'Подумай ещё немного, зайка 😊')">Мы случайно встретились в кино</button>
+      </div>
+      <div class="feedback" id="f2"></div>
+      <button class="btn" id="n2" style="display:none" onclick="go(3)">Дальше →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s3">
+    <div class="card">
+      <span class="pill">Уровень 3 · Особенная дата</span>
+      <h2>29 марта ❤️</h2>
+      <p>Есть даты, которые хочется хранить в самом тёплом уголке памяти. В этот день я предложил тебе встречаться…</p>
+      <p><b>И что ответила моя зайка?</b></p>
+      <div class="choices">
+        <button class="choice" onclick="answer(this,3,false,'Ха-ха, нет. Попробуй ещё раз!')">«Мне нужно подумать»</button>
+        <button class="choice" onclick="answer(this,3,true,'Ты согласилась. И с этого дня у нашей истории появилась новая глава. ❤️')">Ты согласилась!</button>
+        <button class="choice" onclick="answer(this,3,false,'Не-а, зайка. Вспоминай нашу дату!')">«Давай останемся друзьями»</button>
+      </div>
+      <div class="feedback" id="f3"></div>
+      <button class="btn" id="n3" style="display:none" onclick="go(4)">Дальше →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s4">
+    <div class="card">
+      <span class="pill">Уровень 4 · Наши секреты</span>
+      <h2>Ледяная вершина айсберга 🧊</h2>
+      <p>Мы даже делали айсберг про нас двоих. А теперь маленькая проверка на знание наших общих увлечений.</p>
+      <p><b>Что мы любим делать, когда смотрим фильм и останавливаемся на половине?</b></p>
+      <div class="choices">
+        <button class="choice" onclick="answer(this,4,false,'Не просто ставим на паузу… у нас есть целая традиция!')">Идём спать</button>
+        <button class="choice" onclick="answer(this,4,true,'Да! Строим теории, обсуждаем их, а потом сравниваем с настоящим финалом. 🍿')">Придумываем теории и спорим о финале</button>
+        <button class="choice" onclick="answer(this,4,false,'Не совсем. Вспомни наши кинотеории!')">Сразу читаем концовку</button>
+      </div>
+      <div class="feedback" id="f4"></div>
+      <button class="btn" id="n4" style="display:none" onclick="go(5)">Дальше →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s5">
+    <div class="card">
+      <span class="pill">Уровень 5 · Доисторическое приключение</span>
+      <h2>Динозавровый переполох 🦕</h2>
+      <p>Кажется, в нашу вселенную пробрались динозавры! Найди спрятавшегося тираннозавра.</p>
+      <div class="dino-grid">
+        <button class="dino" onclick="dino(this,false)">🦕<small>Трицератопс?</small></button>
+        <button class="dino" onclick="dino(this,true)">🦖<small>Кто здесь?</small></button>
+        <button class="dino" onclick="dino(this,false)">🥚<small>Яйцо</small></button>
+      </div>
+      <div class="feedback" id="f5"></div>
+      <button class="btn" id="n5" style="display:none" onclick="go(6)">Дальше →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s6">
+    <div class="card">
+      <span class="pill">Уровень 6 · Большая мечта</span>
+      <h2>Куда ведёт наша карта? 🌎</h2>
+      <p>У нас есть мечты, которые однажды могут стать реальностью: учиться, строить своё будущее и однажды оказаться в новой стране.</p>
+      <p><b>Какую страну мы представляли частью нашего будущего?</b></p>
+      <div class="choices">
+        <button class="choice" onclick="answer(this,6,false,'Не-а, наша мечта немного южнее!')">🇯🇵 Япония</button>
+        <button class="choice" onclick="answer(this,6,true,'Аргентина! Пусть это пока мечта, но здорово уже сейчас представлять наше будущее. 🇦🇷')">🇦🇷 Аргентина</button>
+        <button class="choice" onclick="answer(this,6,false,'Попробуй ещё раз, зайка!')">🇮🇸 Исландия</button>
+      </div>
+      <div class="feedback" id="f6"></div>
+      <button class="btn" id="n6" style="display:none" onclick="go(7)">Открыть последнее сердечко →</button>
+    </div>
+  </section>
+
+  <section class="screen" id="s7">
+    <div class="hero">
+      <span class="moon">💗</span>
+      <div class="stars">✦　✧　✦</div>
+      <h1>Ты собрала<br>все сердечки!</h1>
+      <p>Но самое ценное в этой истории — не игра, а ты.</p>
+    </div>
+    <div class="card">
+      <div class="heartrow">♡ ♥ ♡ ♥ ♡ ♥ ♡</div>
+      <h2>Для моей зайки</h2>
+      <div class="letter" id="letter">Катя, моя зайка! ❤️
+
+Я сделал эту маленькую игру, чтобы напомнить тебе, как много для меня значит наша история. Мы познакомились в Roblox, однажды потеряли связь, но потом снова нашли друг друга. И я очень рад, что всё сложилось именно так.
+
+Я помню 29 марта — день, когда ты согласилась быть со мной. Помню наши разговоры, наш айсберг, фильмы, остановки на половине и бесконечные теории о том, что будет дальше.
+
+Мне жаль, что встреча в августе тогда не получилась. Но я верю, что впереди у нас ещё много возможностей обнять друг друга, смотреть фильмы рядом, спорить о сюжетах и создавать новые воспоминания.
+
+Я мечтаю о нашем будущем: о том, как мы будем учиться, расти, строить свою жизнь и, может быть, однажды окажемся в Аргентине. Я не знаю заранее, каким будет каждый день, но мне очень хочется идти к этому будущему вместе с тобой.
+
+Спасибо, что ты есть в моей жизни. Я очень тебя люблю, зайка. ❤️
+
+Твой человек.</div>
+      <button class="btn" onclick="celebrate()">Нажми, если улыбнулась 💞</button>
+      <div class="feedback" id="finalFeedback"></div>
+    </div>
+    <p class="tiny">Конец игры — но не нашей истории. ✨</p>
+  </section>
+  <p class="tiny">Сделано с любовью специально для Кати ♡</p>
+</main>
+<script>
+  const tg = window.Telegram?.WebApp;
+  if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor('#f8dce9'); tg.setBackgroundColor('#fff5fa'); } catch(e){} }
+  let hearts = new Set();
+  const total = 6;
+  function update(){
+    document.getElementById('counter').textContent = hearts.size + ' / ' + total + ' сердечек';
+    document.getElementById('bar').style.width = (hearts.size/total*100)+'%';
+  }
+  function go(n){
+    document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+    document.getElementById('s'+n).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(tg) tg.HapticFeedback?.impactOccurred('light');
+  }
+  function answer(btn,level,correct,msg){
+    const parent=btn.parentElement;
+    parent.querySelectorAll('button').forEach(b=>b.classList.remove('selected'));
+    btn.classList.add('selected');
+    const f=document.getElementById('f'+level);
+    f.textContent=msg;
+    if(correct){
+      hearts.add(level);
+      document.getElementById('n'+level).style.display='block';
+      update();
+      if(tg) tg.HapticFeedback?.notificationOccurred('success');
+    } else {
+      if(tg) tg.HapticFeedback?.notificationOccurred('error');
+    }
+  }
+  function dino(btn,correct){
+    const f=document.getElementById('f5');
+    if(correct){f.textContent='Нашла! Тираннозавр найден, а сердечко твоё! 🦖💗';hearts.add(5);document.getElementById('n5').style.display='block';update();if(tg)tg.HapticFeedback?.notificationOccurred('success');}
+    else {f.textContent='Не-а! Попробуй заглянуть к другому динозаврику 😊';}
+  }
+  function celebrate(){
+    document.getElementById('finalFeedback').textContent='Я надеюсь, ты почувствовала, как сильно ты мне дорога. Обнимаю крепко-крепко! ❤️';
+    if(tg) tg.HapticFeedback?.notificationOccurred('success');
+  }
+  update();
+</script>
+</body>
+</html>
